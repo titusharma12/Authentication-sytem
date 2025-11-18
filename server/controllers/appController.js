@@ -73,12 +73,15 @@ export async function login(req, res) {
         // User verified first then login function is called, so user data always exists
         UserModel.findOne({ username })
             .then((data) => {
+
+                console.log(data,'data');
                 comparePassword(password, data.password)
                     .then(() => {
                         // Create JWT Token
                         const load = { userId: data._id, username: data.username };
                         const expires = { expiresIn: '24h' };
                         const token = jwt.sign(load, process.env.JWT_SECRET_KEY, expires);
+                        console.log(load,expires,token ,'titu')
 
                         return res.status(200).send({
                             msg: 'Login Successfull',
@@ -239,6 +242,8 @@ async function hashPassword(password) {
 }
 
 async function comparePassword(originalPass, hashedPassword) {
+    console.log('Comparing passwords:', originalPass)
+    console.log('Comparing passwords:', hashedPassword)
     return new Promise((resolve, reject) => {
         bcrypt
             .compare(originalPass, hashedPassword)
